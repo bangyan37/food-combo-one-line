@@ -22,6 +22,8 @@ def render() -> str:
     """Return the entry line, asserting it fits the 1-199 character gate."""
     line = LINE
     assert 1 <= len(line) <= 199, f"line must be 1-199 characters, got {len(line)}"
+    # The competition gate is exactly one single line of 1-199 characters.
+    assert "\n" not in line and line.strip(), "line must be a single non-blank line"
     return line
 
 
